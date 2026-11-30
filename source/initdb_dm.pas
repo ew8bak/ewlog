@@ -60,6 +60,12 @@ type
 
   end;
 
+function LocaleDir: string;
+{$IFDEF UNIX}
+var
+  Dir: string;
+{$ENDIF}
+
 var
   InitDB: TInitDB;
   FilePATH: string;
@@ -644,6 +650,31 @@ begin
     FreeAndNil(PrefixExpARRLArray[i].reg);
   for i := 0 to Length(PrefixExpProvinceArray) - 1 do
     FreeAndNil(PrefixExpProvinceArray[i].reg);
+end;
+
+{ LocaleDir returns the directory to load translations from. A portable copy
+  keeps them next to the executable; when the program is installed by a
+  distribution, they live in <prefix>/share/ewlog/locale and the user data
+  directory has no 'locale' yet. }
+function LocaleDir: string;
+{$IFDEF UNIX}
+var
+  Dir: string;
+{$ENDIF}
+begin
+  Result := FilePATH + 'locale';
+  if DirectoryExists(Result) then
+    Exit;
+{$IFDEF UNIX}
+  Dir := ExtractFilePath(ExpandFileName(ParamStr(0))) + '..' +
+    DirectorySeparator + 'share' + DirectorySeparator + 'ewlog' +
+    DirectorySeparator + 'locale';
+  Dir := ExpandFileName(Dir);
+  if DirectoryExists(Dir) then
+    Exit(Dir);
+  if DirectoryExists('/usr/share/ewlog/locale') then
+    Exit('/usr/share/ewlog/locale');
+{$ENDIF}
 end;
 
 end.
