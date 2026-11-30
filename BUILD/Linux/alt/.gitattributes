@@ -1,0 +1,2 @@
+# ALT packaging must stay LF: rpm spec parsers and gear rules are picky
+* text eol=lf
