@@ -30,8 +30,11 @@ BuildRequires: libsqlite3-devel
 BuildRequires: libgtk+2-devel
 BuildRequires: desktop-file-utils
 
+# cthreads needs libpthread.so.0, which lives in glibc-pthread and is not
+# guaranteed in a minimal install; without it the program dies in cthreads
+Requires: glibc-pthread
+# libsqlite3.so.0 comes from the automatic library dependency
 Requires: hamlib
-Requires: sqlite
 
 %description
 EWLog is a cross-platform logging program for the radio amateur with an
