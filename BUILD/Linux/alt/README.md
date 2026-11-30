@@ -95,9 +95,16 @@ ewlog-1.5.1-alt1.x86_64.rpm          6.0M
    текст комментария — `issue-23-comment.md`. Отдельно стоит предложить
    апстриму fallback-поиск переводов в системном каталоге: это нужно не
    только ALT, а любому дистрибутиву.
-1. **Заявка в ALT Team** — без аккаунта на `git.alt` пакеты в Sisyphus не
-   попадут. Путь: письмо в `devel@altlinux.org` (или заявка в Bugzilla
-   `bugzilla.altlinux.org`) с описанием пакета и ссылкой на gear-репозиторий.
+1. **Заявка на пакет** — без аккаунта на `git.alt` пакеты в Sisyphus не
+   попадут. Рабочие каналы (проверено):
+   * Bugzilla, продукт `New/proposed packages`, компонент
+     `Обычный репозиторий` — формальный путь для новых пакетов,
+     шаблон в `bugzilla-new-package.md`;
+   * рассылка `sisyphus@lists.altlinux.org` — открытая, подписка через
+     `lists.altlinux.org/mailman/listinfo/sisyphus`, текст в
+     `mail-sisyphus.md`;
+   * `devel@` **не подходит**: по правилам туда подписывают только членов
+     ALT Team и кандидатов с адресом `@altlinux.org`.
 2. Проверить, что `rpmbuild -bb` проходит без `--nodeps` после установки
    трёх вспомогательных RPM (проверено: проходит, все BuildRequires
    резолвятся из Sisyphus).
