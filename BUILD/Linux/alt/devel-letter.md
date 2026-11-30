@@ -58,12 +58,13 @@ Lazarus-приложения, использующие Synapse или TUniqueIns
   * сборка идёт с изолированным --pcp, то есть в hasher без домашнего
     каталога сборщика проблем не будет.
 
-Спеки, .gear/rules и патч локалей:
-  https://github.com/EzikMarconi/ewlog/tree/alt/packaging/BUILD/Linux/alt
+Спеки и .gear/rules:
+  https://github.com/EzikMarconi/ewlog/tree/master/BUILD/Linux/alt
 
-Патч один и небольшой: при первом запуске копировать переводы из
-/usr/share/ewlog/locale в ~/EWLog/locale, потому что апстрим ищет их только
-в домашнем каталоге пользователя.
+С кодом тоже есть что предложить: при установке из дистрибутива переводы
+лежат в /usr/share/ewlog/locale, а программа искала их только в
+~/EWLog/locale. Готов отдельный PR — ветка feat/locale-system-dir: функция
+LocaleDir() берёт домашний каталог, если он есть, иначе системный.
 
 Подскажите, пожалуйста, как двигаться дальше: заливать в sisyphus_incoming,
 заводить задачу в Bugzilla или сразу искать поручителя для получения
