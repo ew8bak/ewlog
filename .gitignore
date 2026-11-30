@@ -94,3 +94,8 @@ __recovery/
 *.o
 *.or
 *.a
+
+# ALT packaging: keep this directory tracked (the "EWLog" rule above
+# matches it on case-insensitive Windows checkouts)
+!BUILD/Linux/alt/ewlog/
+!BUILD/Linux/alt/ewlog/**

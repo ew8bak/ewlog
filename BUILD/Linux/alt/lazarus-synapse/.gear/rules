@@ -1,0 +1,2 @@
+# snapshot tarball is stored in this gear repository
+copy: *.tar.gz

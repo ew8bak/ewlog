@@ -704,7 +704,7 @@ var
   MenuItem: TMenuItem;
 begin
   MenuItem := (Sender as TMenuItem);
-  SetDefaultLang(MainFunc.FindISOCountry(MenuItem.Caption), FilePATH + 'locale');
+  SetDefaultLang(MainFunc.FindISOCountry(MenuItem.Caption), LocaleDir);
   IniSet.Language := MainFunc.FindISOCountry(MenuItem.Caption);
   if not InitDB.SelectLogbookTable(LBRecord.LogTable) then
     ShowMessage(rDBError);
@@ -1304,7 +1304,7 @@ begin
   FreeMenuItem(99);
 
   LangList := TStringList.Create;
-  FindLanguageFiles(FilePATH + 'locale', LangList);
+  FindLanguageFiles(LocaleDir, LangList);
   for i := 0 to LangList.Count - 1 do
   begin
     LangItem := TMenuItem.Create(Self);
@@ -2299,7 +2299,7 @@ begin
 
   if IniSet.Language = '' then
     IniSet.Language := FallbackLang;
-  SetDefaultLang(IniSet.Language, FilePATH + 'locale');
+  SetDefaultLang(IniSet.Language, LocaleDir);
   MITelnetForm.Checked := IniSet.cShow;
   MiLogbookForm.Checked := IniSet.gShow;
   MIMapForm.Checked := IniSet.eShow;
