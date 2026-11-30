@@ -15,6 +15,10 @@
 в контейнере alt:sisyphus, спеки лежат в открытом репозитории. Ищу
 мейнтейнера-поручителя либо подсказку, как правильно оформить заявку.
 
+Спрос есть: в трекере ewlog висит открытый issue #23 с просьбой собрать
+пакет именно для Sisyphus — https://github.com/ew8bak/ewlog/issues/23 ,
+двое разных пользователей.
+
 1) ewlog — журнал радиолюбителя на SQLite, Lazarus/LCL, GPL-2.0
    https://ewlog.app/ , https://github.com/ew8bak/ewlog
    В Sisyphus отсутствует. Аналог cqrlog уже есть, ewlog дополняет его:
