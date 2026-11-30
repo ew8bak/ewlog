@@ -1,0 +1,26 @@
+--- a/source/initdb_dm.pas
++++ b/source/initdb_dm.pas
+@@ -16,7 +16,7 @@
+ uses
+   Classes, SysUtils, SQLite3Conn, SQLDB, Dialogs, LogBookTable_record,
+   DB_record, ResourceStr, IniFiles, RegExpr, LazUTF8, init_record, ImbedCallBookCheckRec,
+-  Forms, LCLType, UniqueInstance, DB;
++  Forms, LCLType, UniqueInstance, DB, FileUtil;
+ 
+ type
+   TParamData = record
+@@ -160,6 +160,14 @@
+     if not DirectoryExists(FilePATH) then
+       CreateDir(FilePATH);
+ 
++{$IFDEF LINUX}
++    // Distro build: translations are installed into /usr/share/ewlog/locale
++    if not DirectoryExists(FilePATH + 'locale') and
++      DirectoryExists('/usr/share/ewlog/locale') then
++      CopyDirTree('/usr/share/ewlog/locale', FilePATH + 'locale',
++        [cffCreateDestDirectory, cffOverwriteFile]);
++{$ENDIF}
++
+     INIFile := TINIFile.Create(FilePATH + 'settings.ini');
+     ExceptFilePATH := FilePATH + 'except.err';
+     AssignFile(ExceptFile, ExceptFilePATH);
