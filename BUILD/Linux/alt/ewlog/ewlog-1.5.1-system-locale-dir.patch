@@ -1,0 +1,72 @@
+diff --git a/source/initdb_dm.pas b/source/initdb_dm.pas
+index 05b18ee..50c9e3c 100644
+--- a/source/initdb_dm.pas
++++ b/source/initdb_dm.pas
+@@ -60,6 +60,8 @@ type
+ 
+   end;
+ 
++function LocaleDir: string;
++
+ var
+   InitDB: TInitDB;
+   FilePATH: string;
+@@ -646,4 +648,27 @@ begin
+     FreeAndNil(PrefixExpProvinceArray[i].reg);
+ end;
+ 
++{ LocaleDir returns the directory to load translations from. A portable copy
++  keeps them next to the executable; when the program is installed by a
++  distribution, they live in <prefix>/share/ewlog/locale and the user data
++  directory has no 'locale' yet. }
++function LocaleDir: string;
++var
++  Dir: string;
++begin
++  Result := FilePATH + 'locale';
++  if DirectoryExists(Result) then
++    Exit;
++{$IFDEF UNIX}
++  Dir := ExtractFilePath(ExpandFileName(ParamStr(0))) + '..' +
++    DirectorySeparator + 'share' + DirectorySeparator + 'ewlog' +
++    DirectorySeparator + 'locale';
++  Dir := ExpandFileName(Dir);
++  if DirectoryExists(Dir) then
++    Exit(Dir);
++  if DirectoryExists('/usr/share/ewlog/locale') then
++    Exit('/usr/share/ewlog/locale');
++{$ENDIF}
++end;
++
+ end.
+diff --git a/source/miniform_u.pas b/source/miniform_u.pas
+index f088840..fe76c97 100644
+--- a/source/miniform_u.pas
++++ b/source/miniform_u.pas
+@@ -704,7 +704,7 @@ var
+   MenuItem: TMenuItem;
+ begin
+   MenuItem := (Sender as TMenuItem);
+-  SetDefaultLang(MainFunc.FindISOCountry(MenuItem.Caption), FilePATH + 'locale');
++  SetDefaultLang(MainFunc.FindISOCountry(MenuItem.Caption), LocaleDir);
+   IniSet.Language := MainFunc.FindISOCountry(MenuItem.Caption);
+   if not InitDB.SelectLogbookTable(LBRecord.LogTable) then
+     ShowMessage(rDBError);
+@@ -1304,7 +1304,7 @@ begin
+   FreeMenuItem(99);
+ 
+   LangList := TStringList.Create;
+-  FindLanguageFiles(FilePATH + 'locale', LangList);
++  FindLanguageFiles(LocaleDir, LangList);
+   for i := 0 to LangList.Count - 1 do
+   begin
+     LangItem := TMenuItem.Create(Self);
+@@ -2299,7 +2299,7 @@ begin
+ 
+   if IniSet.Language = '' then
+     IniSet.Language := FallbackLang;
+-  SetDefaultLang(IniSet.Language, FilePATH + 'locale');
++  SetDefaultLang(IniSet.Language, LocaleDir);
+   MITelnetForm.Checked := IniSet.cShow;
+   MiLogbookForm.Checked := IniSet.gShow;
+   MIMapForm.Checked := IniSet.eShow;

@@ -12,8 +12,8 @@ VCS: https://github.com/ew8bak/ewlog
 
 Source: %name-%version.tar
 
-# Distro build: pick up translations installed into /usr/share/ewlog/locale
-Patch0: %name-%version-alt-locale-path.patch
+# Look for translations in <prefix>/share/ewlog/locale, not only in $HOME/EWLog
+Patch0: %name-%version-system-locale-dir.patch
 
 ExclusiveArch: x86_64
 
@@ -58,7 +58,6 @@ EWLog — кроссплатформенная программа для вед�
 %prep
 %setup -q
 %patch0 -p1
-
 %build
 export LC_ALL=C.UTF-8
 # lazbuild must not touch the build user's home directory
